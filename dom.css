@@ -1,0 +1,13 @@
+.card {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 10px;
+    
+}
+
+.parent {
+    background-color: #f9f9f9;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+}   

@@ -1,0 +1,68 @@
+<!-- //the dom refers to the document object model which is how html is converted to a tree like structure with its elements 
+converted to nodes so that javascript can interact with html and make interaction or even changes
+//how do we get html elements{
+    firstly for the type saftey we define a variable at the top of the javascript
+    file and assign it to the element we want to interact with using the variuous methodes of selectors as below {
+        document.getElementById("id") //to select an element by its id
+        document.getElementsByClassName("class") //to select elements by their class name
+        document.getElementsByTagName("tag") //to select elements by their tag name
+        document.querySelector("selector") //to select the first element that matches the specified CSS selector
+        document.querySelectorAll("selector") //to select all elements that match the specified CSS selector and returns a NodeList of matching elements
+    }
+}
+  creating elements in dom 
+  to create an element ind dom we use createElement methode of the document object 
+  we use the app  
+ -->
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="dom.css">
+ </head>
+ <body>
+    <h1 id="heading">hello fullstack morning session</h1>
+    <script>
+        // Example of selecting an element by its ID
+        let heading = document.getElementById("heading");
+        //changing the contennt using the text content 
+        heading.textContent = "hello evening session";
+
+        let parent=document.createElement("div");
+        parent.id='parent';
+        //using inner html
+        heading.innerHTML = `
+        <div>
+           <h1>i am a heading</h1>
+           <img src="38305131-1e8b-45ff-b62f-f4ea624700ec.jpg" alt="" width="200px">
+
+            </div>`
+            heading.style.backgroundColor = "beige";
+             heading.style.padding = "20px";
+
+             let items=[
+                {name:"laptop", price:1000, quantity:2},
+                {name:"phone", price:500,quantity:3},
+                {name:"tablet", price:300,quantity:1},
+                { name:"monitor", price:200,quantity:2},
+                {name:"keyboard", price:50,quantity:4},
+        ]
+        items.forEach((item)=>{
+            let productDiv = document.createElement("div");
+            productDiv.innerHTML = `<div class="card">
+            <h2>${item.name}</h2>
+            <p>Price: $${item.price}</p>
+            <p>Quantity: ${item.quantity}</p>
+            </div>`;
+            parent.appendChild(productDiv);
+
+            document.body.appendChild(parent);
+        }) 
+
+    </script>
+
+ </body>
+ </html>
